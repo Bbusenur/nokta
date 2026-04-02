@@ -259,6 +259,20 @@ Acceptance Criteria:
 - GIVEN LINE maturity WHEN spec opens THEN available fields show, rest show placeholder
 - GIVEN user taps share WHEN spec exists THEN formatted text copied with success toast
 
+### Screen 4: Settings & Preferences — `app/settings.tsx`
+
+The settings screen allows the user to manage application behavior, such as switching the LLM between mock and live modes.
+
+Components: `SettingToggle` (for toggling features like Mock LLM or Dark Mode), `SectionHeader` (grouping settings), `DangerZoneButton` (for clearing all storage).
+
+Behavior: Tapping a component toggle immediately updates the global state via Zustand and persists the change to AsyncStorage. Tapping the danger zone button shows a confirmation dialog before wiping all ideas. The screen explicitly avoids network-based auth, maintaining the local-first rule.
+
+Acceptance Criteria:
+- GIVEN user navigates to Settings WHEN they toggle MOCK_LLM THEN the system state updates immediately without a router refresh
+- GIVEN user taps physical danger zone button WHEN confirmed THEN all ideas are wiped and user journeys back to the empty home screen
+- GIVEN user is on the Settings screen WHEN viewing the component list THEN they must see the toggle states accurately reflecting AsyncStorage
+- GIVEN user navigates to Settings WHEN they check the maturity indicator reset toggle THEN the setting updates
+
 ---
 
 ## 6. UI CONFIG
